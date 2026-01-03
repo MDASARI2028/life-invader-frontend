@@ -78,7 +78,11 @@ function App() {
         //loading bar end
         nprogress.done();
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        console.log(err);
+        setisLoading(false);
+        nprogress.done();
+      });
   }, []);
 
   // destroy user session
